@@ -297,6 +297,18 @@ function generateParallaxM1() {
   near.save(path.join(OUT_DIR, 'bg_m1_soi.png'));
 }
 
+function generateFavicon() {
+  const c = new PixelCanvas(16, 16);
+  // Resignation envelope icon with red wax seal
+  c.outlineRect(1, 3, 14, 10, 19, 0, 7);
+  c.line(2, 4, 8, 9, 6);
+  c.line(13, 4, 8, 9, 6);
+  c.rect(7, 8, 3, 3, 22);
+  c.setIdx(8, 9, 23);
+  c.save(path.resolve(__dirname, '../public/favicon.png'));
+}
+
+generateFavicon();
 generateHeroSheet();
 generateTilesetM1();
 generateParallaxM1();
