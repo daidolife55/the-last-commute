@@ -287,11 +287,12 @@ export class GameScene extends Phaser.Scene {
     // Ground street / floodwater
     for (let tx = 0; tx < this.stage.width; tx += 16) {
       if (this.stage.floodWaterY !== undefined) {
-        // Flooded road surface (Khlong Toei): safe concrete islands at start/checkpoints/end, floodwater in between!
+        // Flooded road surface (Khlong Toei): safe concrete islands at start, checkpoints, ground NPCs, and boss arena!
         const isIsland =
-          tx < 272 ||
-          tx > this.stage.width - 360 ||
-          this.stage.checkpoints.some((cp) => Math.abs(tx - cp.x) < 96);
+          tx < 352 ||
+          tx > this.stage.width - 940 ||
+          this.stage.checkpoints.some((cp) => Math.abs(tx - cp.x) < 112) ||
+          this.stage.npcs.some((n) => n.y >= this.stage.groundY && Math.abs(tx - n.x) < 88);
         if (isIsland) {
           const top = this.solids.create(
             tx + 8,
@@ -299,8 +300,9 @@ export class GameScene extends Phaser.Scene {
             'tileset',
             this.stage.groundTile
           ) as Phaser.Physics.Arcade.Sprite;
+          top.setDepth(3);
           top.refreshBody();
-          const sub = this.add.image(tx + 8, this.stage.groundY + 24, 'tileset', this.stage.subGroundTile);
+          const sub = this.add.image(tx + 8, this.stage.groundY + 24, 'tileset', this.stage.subGroundTile).setDepth(3);
           this.worldGroup.add(sub);
         } else {
           const w1 = this.add.image(tx + 8, this.stage.floodWaterY + 8, 'tileset', 19).setDepth(12);
@@ -967,17 +969,37 @@ export class GameScene extends Phaser.Scene {
       if (ratio <= 0.66 && enemy.bossPhase === 1) {
         enemy.bossPhase = 2;
         this.ui.showToast(t('bosses.director_boss.phase2'), 4000);
+        // Summons a zombie coworker into the boardroom!
+        this.spawnEnemy(
+          'zombie_coworker',
+          Math.max(2700, enemy.sprite.x - 110),
+          this.stage.groundY - 28,
+          2680,
+          this.stage.width - 120
+        );
       } else if (ratio <= 0.33 && enemy.bossPhase === 2) {
         enemy.bossPhase = 3;
-        enemy.sprite.setScale(1.25);
+        enemy.sprite.setScale(1.32);
         enemy.sprite.setTint(0xff52a2);
         this.ui.showToast(t('bosses.director_boss.phase3'), 4200);
       }
     } else if (enemy.def.behavior === 'boss_governor') {
       const ratio = enemy.hp / enemy.maxHp;
-      if (ratio <= 0.5 && enemy.bossPhase === 1) {
-        enemy.bossPhase = 2;
-        enemy.shieldedMs = 1500; // Hides behind unfinished concrete project briefly!
+      if ((ratio <= 0.7 && enemy.bossPhase === 1) || (ratio <= 0.35 && enemy.bossPhase === 2)) {
+        enemy.bossPhase += 1;
+        enemy.shieldedMs = 1700; // Hides behind an unfinished concrete project & summons red tape!
+        const pillar = this.add
+          .image(enemy.sprite.x - 22, enemy.sprite.y + 4, 'tileset', 5)
+          .setScale(1.6)
+          .setDepth(7);
+        this.time.delayedCall(1700, () => pillar.destroy());
+        this.spawnEnemy(
+          'red_tape_clerk',
+          Math.max(2780, enemy.sprite.x - 120),
+          this.stage.groundY - 28,
+          2760,
+          this.stage.width - 140
+        );
       }
     }
   }

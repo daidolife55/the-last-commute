@@ -467,11 +467,352 @@ export const STAGE_4_YAOWARAT: StageDef = {
   ]
 };
 
+export const STAGE_5_SILOM: StageDef = {
+  id: 5,
+  slug: 'silom_park_neon',
+  nameKey: 'stages.s5.name',
+  subtitleKey: 'stages.s5.subtitle',
+  bgmTrack: 'stage5',
+  width: 3480,
+  height: 432,
+  groundY: 392,
+  groundTile: 13,
+  subGroundTile: 2,
+  parallaxKeys: ['bg_s5_0', 'bg_s5_1', 'bg_s5_2', 'bg_s5_3'],
+  spawnX: 84,
+  spawnY: 350,
+  checkpoints: [
+    { id: 's5_park_gate', x: 120, y: 392 },
+    { id: 's5_neon_entrance', x: 1760, y: 392 }
+  ],
+  exitX: 3360,
+  exitY: 392,
+  hiddenZoneRect: {
+    x: 1500,
+    y: 68,
+    w: 360,
+    h: 112,
+    labelKey: 'stages.s5.hiddenZone'
+  },
+  platforms: [
+    // Park wooden bridges & palm pavilions
+    { x: 336, y: 324, tiles: 9, tileFrame: 4, thin: true },
+    { x: 544, y: 252, tiles: 10, tileFrame: 7, thin: true },
+    { x: 800, y: 324, tiles: 9, tileFrame: 4, thin: true },
+    { x: 1024, y: 252, tiles: 10, tileFrame: 7, thin: true },
+    // Mid-stage Skytrain Transition + Hidden Skyline Pavilion (Layer 4)
+    { x: 1344, y: 324, tiles: 9, tileFrame: 14, thin: true },
+    { x: 1488, y: 250, tiles: 13, tileFrame: 7, thin: true },
+    { x: 1520, y: 176, tiles: 18, tileFrame: 14, thin: true },
+    // East Neon Nightlife Marquees
+    { x: 1952, y: 322, tiles: 10, tileFrame: 14, thin: true },
+    { x: 2176, y: 250, tiles: 11, tileFrame: 14, thin: true },
+    { x: 2496, y: 324, tiles: 9, tileFrame: 14, thin: true },
+    { x: 2768, y: 254, tiles: 9, tileFrame: 14, thin: true }
+  ],
+  climbs: [
+    { x: 368, yTop: 324, yBottom: 392, kind: 'ladder' },
+    { x: 576, yTop: 252, yBottom: 324, kind: 'cable' },
+    { x: 1376, yTop: 324, yBottom: 392, kind: 'ladder' },
+    { x: 1520, yTop: 250, yBottom: 324, kind: 'ladder' },
+    { x: 1648, yTop: 176, yBottom: 250, kind: 'cable' },
+    { x: 1984, yTop: 322, yBottom: 392, kind: 'ladder' },
+    { x: 2208, yTop: 250, yBottom: 322, kind: 'cable' }
+  ],
+  npcs: [
+    {
+      id: 'npc_park_auntie',
+      nameKey: 'npcs.npc_park_auntie.name',
+      x: 240,
+      y: 392,
+      spriteFrame: 14,
+      portraitFrame: 1,
+      dialogueKeys: ['npcs.npc_park_auntie.d1'],
+      shopItems: ['moo_ping', 'thai_tea', 'boat_noodles', 'herbal_inhaler', 'chair_leg']
+    },
+    {
+      id: 'npc_broke_expat',
+      nameKey: 'npcs.npc_broke_expat.name',
+      x: 1290,
+      y: 392,
+      spriteFrame: 8,
+      portraitFrame: 5,
+      dialogueKeys: ['npcs.npc_broke_expat.d1'],
+      afterQuestDialogueKeys: ['npcs.npc_broke_expat.after'],
+      questGiveId: 'sq09_bar_bill_puzzle',
+      questTurnInId: 'sq09_bar_bill_puzzle',
+      puzzleChoices: {
+        promptKey: 'npcs.npc_broke_expat.puzzlePrompt',
+        options: [
+          {
+            labelKey: 'npcs.npc_broke_expat.opt1',
+            correct: true,
+            replyKey: 'npcs.npc_broke_expat.correct',
+            setFlag: 'solved_bar_bill_math'
+          },
+          { labelKey: 'npcs.npc_broke_expat.opt2', correct: false, replyKey: 'npcs.npc_broke_expat.wrong' },
+          { labelKey: 'npcs.npc_broke_expat.opt3', correct: false, replyKey: 'npcs.npc_broke_expat.wrong' }
+        ]
+      }
+    },
+    {
+      id: 'npc_silom_sax',
+      nameKey: 'npcs.npc_silom_sax.name',
+      x: 2450,
+      y: 392,
+      spriteFrame: 16,
+      portraitFrame: 8,
+      dialogueKeys: ['npcs.npc_silom_sax.d1']
+    }
+  ],
+  enemies: [
+    { enemyId: 'monitor_lizard', x: 560, y: 372, patrolMinX: 430, patrolMaxX: 740 },
+    { enemyId: 'monitor_lizard', x: 960, y: 372, patrolMinX: 820, patrolMaxX: 1140 },
+    { enemyId: 'angry_pigeon', x: 1100, y: 224, patrolMinX: 1030, patrolMaxX: 1180 },
+    { enemyId: 'neon_hustler', x: 1980, y: 360, patrolMinX: 1860, patrolMaxX: 2140 },
+    { enemyId: 'neon_hustler', x: 2280, y: 360, patrolMinX: 2160, patrolMaxX: 2400 },
+    { enemyId: 'neon_hustler', x: 2640, y: 360, patrolMinX: 2520, patrolMaxX: 2780 }
+  ],
+  bossSpawn: {
+    enemyId: 'madam_neon_boss',
+    x: 3020,
+    y: 358,
+    patrolMinX: 2800,
+    patrolMaxX: 3240
+  },
+  pickups: [
+    { id: 'p_s5_skyline_stash', itemId: 'boat_noodles', bahtAmount: 210, x: 1680, y: 156, hiddenArea: true }
+  ]
+};
+
+export const STAGE_6_KHLONG_TOEI: StageDef = {
+  id: 6,
+  slug: 'khlong_toei_flood',
+  nameKey: 'stages.s6.name',
+  subtitleKey: 'stages.s6.subtitle',
+  bgmTrack: 'stage6',
+  width: 3600,
+  height: 432,
+  groundY: 392,
+  floodWaterY: 392,
+  groundTile: 1,
+  subGroundTile: 2,
+  parallaxKeys: ['bg_s6_0', 'bg_s6_1', 'bg_s6_2', 'bg_s6_3'],
+  spawnX: 84,
+  spawnY: 350,
+  checkpoints: [
+    { id: 's6_pier_start', x: 120, y: 392 },
+    { id: 's6_flood_island', x: 1640, y: 392 }
+  ],
+  exitX: 3480,
+  exitY: 392,
+  hiddenZoneRect: {
+    x: 1720,
+    y: 66,
+    w: 380,
+    h: 114,
+    labelKey: 'stages.s6.hiddenZone'
+  },
+  platforms: [
+    // Continuous chain of floating wooden pallet rafts & unfinished orange steel construction girders over the flood!
+    { x: 336, y: 352, tiles: 8, tileFrame: 15, thin: true },
+    { x: 496, y: 320, tiles: 8, tileFrame: 15, thin: true },
+    { x: 656, y: 268, tiles: 9, tileFrame: 16, thin: true },
+    { x: 832, y: 336, tiles: 8, tileFrame: 15, thin: true },
+    { x: 992, y: 280, tiles: 9, tileFrame: 16, thin: true },
+    { x: 1168, y: 340, tiles: 8, tileFrame: 15, thin: true },
+    { x: 1328, y: 288, tiles: 9, tileFrame: 16, thin: true },
+    { x: 1488, y: 348, tiles: 7, tileFrame: 15, thin: true },
+
+    // Crane Scaffolding above mid-stage island + Hidden Layer-4 Audit Ledger Girder!
+    { x: 1632, y: 322, tiles: 9, tileFrame: 16, thin: true },
+    { x: 1728, y: 248, tiles: 12, tileFrame: 16, thin: true },
+    { x: 1744, y: 172, tiles: 18, tileFrame: 16, thin: true },
+
+    // East flood rafts leading onto Governor Thick Envelope's concrete overpass arena (x > 2660)
+    { x: 1840, y: 348, tiles: 8, tileFrame: 15, thin: true },
+    { x: 2000, y: 300, tiles: 9, tileFrame: 16, thin: true },
+    { x: 2176, y: 344, tiles: 8, tileFrame: 15, thin: true },
+    { x: 2336, y: 288, tiles: 9, tileFrame: 16, thin: true },
+    { x: 2512, y: 344, tiles: 10, tileFrame: 15, thin: true },
+    { x: 2880, y: 322, tiles: 10, tileFrame: 16, thin: true }
+  ],
+  climbs: [
+    { x: 688, yTop: 268, yBottom: 352, kind: 'cable' },
+    { x: 1664, yTop: 322, yBottom: 392, kind: 'ladder' },
+    { x: 1760, yTop: 248, yBottom: 322, kind: 'ladder' },
+    { x: 1872, yTop: 172, yBottom: 248, kind: 'cable' },
+    { x: 2912, yTop: 322, yBottom: 392, kind: 'ladder' }
+  ],
+  npcs: [
+    {
+      id: 'npc_civic_reporter',
+      nameKey: 'npcs.npc_civic_reporter.name',
+      x: 230,
+      y: 392,
+      spriteFrame: 10,
+      portraitFrame: 5,
+      dialogueKeys: ['npcs.npc_civic_reporter.d1'],
+      afterQuestDialogueKeys: ['npcs.npc_civic_reporter.after'],
+      questGiveId: 'sq10_flood_ledger',
+      questTurnInId: 'sq10_flood_ledger'
+    },
+    {
+      id: 'npc_flood_boatman',
+      nameKey: 'npcs.npc_flood_boatman.name',
+      x: 1720,
+      y: 392,
+      spriteFrame: 18,
+      portraitFrame: 4,
+      dialogueKeys: ['npcs.npc_flood_boatman.d1'],
+      shopItems: ['thai_tea', 'boat_noodles', 'herbal_inhaler', 'chair_leg', 'giant_stapler']
+    },
+    {
+      id: 'npc_crane_worker',
+      nameKey: 'npcs.npc_crane_worker.name',
+      x: 2740,
+      y: 392,
+      spriteFrame: 18,
+      portraitFrame: 2,
+      dialogueKeys: ['npcs.npc_crane_worker.d1']
+    }
+  ],
+  enemies: [
+    { enemyId: 'flood_croc_toy', x: 540, y: 298, patrolMinX: 500, patrolMaxX: 610 },
+    { enemyId: 'red_tape_clerk', x: 1040, y: 252, patrolMinX: 1000, patrolMaxX: 1120 },
+    { enemyId: 'angry_pigeon', x: 1380, y: 240, patrolMinX: 1300, patrolMaxX: 1470 },
+    { enemyId: 'red_tape_clerk', x: 2040, y: 272, patrolMinX: 2005, patrolMaxX: 2125 },
+    { enemyId: 'flood_croc_toy', x: 2380, y: 264, patrolMinX: 2340, patrolMaxX: 2460 }
+  ],
+  bossSpawn: {
+    enemyId: 'governor_boss',
+    x: 3160,
+    y: 356,
+    patrolMinX: 2840,
+    patrolMaxX: 3380
+  },
+  pickups: [
+    { id: 'p_s6_audit_ledger', itemId: 'audit_ledger', x: 1960, y: 152, hiddenArea: true },
+    { id: 'p_s6_crane_stash', itemId: 'boat_noodles', bahtAmount: 240, x: 1790, y: 152, hiddenArea: true }
+  ]
+};
+
+export const STAGE_7_SUKHUMVIT_TOWER: StageDef = {
+  id: 7,
+  slug: 'sukhumvit_office_tower',
+  nameKey: 'stages.s7.name',
+  subtitleKey: 'stages.s7.subtitle',
+  bgmTrack: 'stage7',
+  width: 3640,
+  height: 432,
+  groundY: 392,
+  groundTile: 17,
+  subGroundTile: 5,
+  parallaxKeys: ['bg_s7_0', 'bg_s7_1', 'bg_s7_2', 'bg_s7_3'],
+  spawnX: 84,
+  spawnY: 350,
+  checkpoints: [
+    { id: 's7_lobby', x: 120, y: 392 },
+    { id: 's7_exec_floor', x: 1780, y: 392 }
+  ],
+  exitX: 3520,
+  exitY: 392,
+  hiddenZoneRect: {
+    x: 1720,
+    y: 66,
+    w: 380,
+    h: 114,
+    labelKey: 'stages.s7.hiddenZone'
+  },
+  platforms: [
+    // Multi-story office cubicle decks & executive glass mezzanines
+    { x: 336, y: 324, tiles: 10, tileFrame: 18, thin: true },
+    { x: 544, y: 252, tiles: 11, tileFrame: 18, thin: true },
+    { x: 800, y: 180, tiles: 10, tileFrame: 7, thin: true },
+    { x: 1024, y: 324, tiles: 10, tileFrame: 18, thin: true },
+    { x: 1216, y: 252, tiles: 10, tileFrame: 18, thin: true },
+    // Mid-tower IT Server Mezzanine + Hidden Gold Keycard Vault (Layer 4)
+    { x: 1600, y: 324, tiles: 10, tileFrame: 18, thin: true },
+    { x: 1728, y: 250, tiles: 13, tileFrame: 7, thin: true },
+    { x: 1744, y: 174, tiles: 18, tileFrame: 18, thin: true },
+    // Executive Escalator & Boardroom Approach
+    { x: 2144, y: 324, tiles: 10, tileFrame: 18, thin: true },
+    { x: 2352, y: 252, tiles: 11, tileFrame: 7, thin: true },
+    { x: 2816, y: 324, tiles: 9, tileFrame: 18, thin: true }
+  ],
+  climbs: [
+    { x: 368, yTop: 324, yBottom: 392, kind: 'ladder' },
+    { x: 576, yTop: 252, yBottom: 324, kind: 'ladder' },
+    { x: 832, yTop: 180, yBottom: 252, kind: 'cable' },
+    { x: 1632, yTop: 324, yBottom: 392, kind: 'ladder' },
+    { x: 1760, yTop: 250, yBottom: 324, kind: 'ladder' },
+    { x: 1872, yTop: 174, yBottom: 250, kind: 'cable' },
+    { x: 2176, yTop: 324, yBottom: 392, kind: 'ladder' },
+    { x: 2848, yTop: 324, yBottom: 392, kind: 'ladder' }
+  ],
+  npcs: [
+    {
+      id: 'npc_pantry_barista',
+      nameKey: 'npcs.npc_pantry_barista.name',
+      x: 240,
+      y: 392,
+      spriteFrame: 22,
+      portraitFrame: 3,
+      dialogueKeys: ['npcs.npc_pantry_barista.d1'],
+      shopItems: ['moo_ping', 'thai_tea', 'boat_noodles', 'herbal_inhaler', 'chair_leg', 'giant_stapler']
+    },
+    {
+      id: 'npc_trapped_intern',
+      nameKey: 'npcs.npc_trapped_intern.name',
+      x: 1380,
+      y: 392,
+      spriteFrame: 20,
+      portraitFrame: 0,
+      dialogueKeys: ['npcs.npc_trapped_intern.d1'],
+      afterQuestDialogueKeys: ['npcs.npc_trapped_intern.after'],
+      questGiveId: 'sq11_free_intern',
+      questTurnInId: 'sq11_free_intern'
+    },
+    {
+      id: 'npc_senior_dev',
+      nameKey: 'npcs.npc_senior_dev.name',
+      x: 2660,
+      y: 392,
+      spriteFrame: 20,
+      portraitFrame: 10,
+      dialogueKeys: ['npcs.npc_senior_dev.d1']
+    }
+  ],
+  enemies: [
+    { enemyId: 'zombie_coworker', x: 560, y: 360, patrolMinX: 430, patrolMaxX: 740 },
+    { enemyId: 'hr_trap_drone', x: 680, y: 224, patrolMinX: 550, patrolMaxX: 740 },
+    { enemyId: 'zombie_coworker', x: 1120, y: 360, patrolMinX: 980, patrolMaxX: 1280 },
+    { enemyId: 'hr_trap_drone', x: 1320, y: 224, patrolMinX: 1220, patrolMaxX: 1390 },
+    { enemyId: 'zombie_coworker', x: 2020, y: 360, patrolMinX: 1880, patrolMaxX: 2180 },
+    { enemyId: 'hr_trap_drone', x: 2460, y: 224, patrolMinX: 2360, patrolMaxX: 2540 },
+    { enemyId: 'zombie_coworker', x: 2380, y: 360, patrolMinX: 2220, patrolMaxX: 2560 }
+  ],
+  bossSpawn: {
+    enemyId: 'director_boss',
+    x: 3200,
+    y: 356,
+    patrolMinX: 2820,
+    patrolMaxX: 3440
+  },
+  pickups: [
+    { id: 'p_s7_vip_keycard', itemId: 'vip_office_keycard', x: 1960, y: 154, hiddenArea: true },
+    { id: 'p_s7_server_stash', itemId: 'boat_noodles', bahtAmount: 300, x: 1790, y: 154, hiddenArea: true }
+  ]
+};
+
 export const STAGES: Record<number, StageDef> = {
   1: STAGE_1_BANG_KHAE,
   2: STAGE_2_PHETKASEM,
   3: STAGE_3_OLD_TOWN,
-  4: STAGE_4_YAOWARAT
+  4: STAGE_4_YAOWARAT,
+  5: STAGE_5_SILOM,
+  6: STAGE_6_KHLONG_TOEI,
+  7: STAGE_7_SUKHUMVIT_TOWER
 };
 
 export function getStageDef(stageId: number): StageDef {

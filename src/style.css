@@ -379,7 +379,7 @@ body {
 .debug-bar {
   position: absolute;
   left: 8px;
-  bottom: 8px;
+  bottom: 46px;
   display: flex;
   flex-wrap: wrap;
   gap: 4px;

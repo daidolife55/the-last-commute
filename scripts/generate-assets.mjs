@@ -1244,18 +1244,28 @@ function drawStageParallax(stageNum, cfg) {
   }
   l2.save(path.join(OUT_DIR, `bg_s${stageNum}_2.png`));
 
-  // Layer 3: Near-plane scrolling utility poles, overhead cables / neon signs / rain streaks
+  // Layer 3: Near-plane scrolling utility poles & overhead cables (or sleek atrium pillars in Stage 7!)
   const l3 = new PixelCanvas(480, 270);
-  for (let px = 72; px < 480; px += 160) {
-    l3.roundedBox(px, 84, 6, 186, 2, 0, 4, 1);
-    l3.rect(px - 7, 96, 20, 3, 0);
-    l3.rect(px - 5, 106, 16, 2, 0);
-  }
-  for (let x = 0; x < 480; x++) {
-    const localX = ((x % 160) + 160) % 160;
-    const sag = Math.round(Math.sin((localX / 160) * Math.PI) * 11);
-    l3.setIdx(x, 97 + sag, 0);
-    l3.setIdx(x, 102 + Math.round(sag * 1.25), 0);
+  if (stageNum === 7) {
+    for (let px = 96; px < 480; px += 160) {
+      l3.roundedBox(px, 0, 8, 270, 39, 0, 42, 38);
+      // Hanging fluorescent office ceiling fixture
+      l3.rect(px + 36, 0, 1, 18, 4);
+      l3.rect(px + 68, 0, 1, 18, 4);
+      l3.roundedBox(px + 28, 18, 48, 5, 37, 0, 7);
+    }
+  } else {
+    for (let px = 72; px < 480; px += 160) {
+      l3.roundedBox(px, 84, 6, 186, 2, 0, 4, 1);
+      l3.rect(px - 7, 96, 20, 3, 0);
+      l3.rect(px - 5, 106, 16, 2, 0);
+    }
+    for (let x = 0; x < 480; x++) {
+      const localX = ((x % 160) + 160) % 160;
+      const sag = Math.round(Math.sin((localX / 160) * Math.PI) * 11);
+      l3.setIdx(x, 97 + sag, 0);
+      l3.setIdx(x, 102 + Math.round(sag * 1.25), 0);
+    }
   }
   if (cfg.neonSigns && !cfg.srcPng) {
     const signs = [

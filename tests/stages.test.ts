@@ -7,7 +7,7 @@ import { STAGES } from '../src/data/stages';
 describe('Stage Layout & Content Integrity', () => {
   it('validates every registered stage has >=3 NPCs, a shop, checkpoints, hidden area, and valid enemies', () => {
     const stageList = Object.values(STAGES);
-    expect(stageList.length).toBeGreaterThanOrEqual(4);
+    expect(stageList.length).toBe(7);
 
     for (const st of stageList) {
       expect(st.width).toBeGreaterThanOrEqual(3000);
