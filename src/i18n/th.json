@@ -1,0 +1,10 @@
+{
+  "game": {
+    "title": "ลาออก",
+    "subtitle": "The Last Commute",
+    "langToggle": "EN / ไทย",
+    "m1Banner": "ด่านทดสอบ M1: ซอยบางแคยามเช้า",
+    "m1Hint": "ลูกศร ซ้าย/ขวา เดิน | X กระโดด | ลง+X ลงจากกันสาด | เปลี่ยนภาษามุมขวาบน",
+    "heroDefaultName": "สมชาย"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "game": {
+    "title": "The Last Commute",
+    "subtitle": "ลาออก (Resignation Day)",
+    "langToggle": "ไทย / EN",
+    "m1Banner": "M1 Live Test Level: Bang Khae Morning Soi",
+    "m1Hint": "Left/Right Move | X Jump | Down+X Drop Through Awning | Toggle Language Top-Right",
+    "heroDefaultName": "Somchai"
+  }
+}
