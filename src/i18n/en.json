@@ -37,7 +37,8 @@
     "recoveredBaht": "Recovered your stolen {baht}฿!",
     "tuktukStart": "Uncle Turbo hijacked your route! Press X to jump roadblocks and bail out!",
     "tuktukEscaped": "Escaped the Gem Shop Tuk-Tuk Detour!",
-    "interactHint": "Press ↑ Talk / Inspect"
+    "interactHint": "Press ↑ Talk / Inspect",
+    "exitHint": "Press ↑ Travel to Next District!"
   },
   "ui": {
     "close": "Close",

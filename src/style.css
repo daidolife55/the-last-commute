@@ -162,7 +162,7 @@ body {
 
 .hud-stats-card {
   padding: 5px 9px;
-  min-width: clamp(175px, 27%, 260px);
+  min-width: clamp(195px, 29%, 270px);
   pointer-events: auto;
 }
 

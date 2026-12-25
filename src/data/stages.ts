@@ -244,7 +244,7 @@ export const STAGE_2_PHETKASEM: StageDef = {
     x: 2920,
     y: 360,
     patrolMinX: 2640,
-    patrolMaxX: 3140
+    patrolMaxX: 3320
   },
   pickups: [
     { id: 'p_s2_win_vest', itemId: 'win_orange_vest', x: 2110, y: 156, hiddenArea: true },
@@ -352,7 +352,7 @@ export const STAGE_3_OLD_TOWN: StageDef = {
     x: 2820,
     y: 360,
     patrolMinX: 2620,
-    patrolMaxX: 3060
+    patrolMaxX: 3320
   },
   pickups: [
     { id: 'p_s3_balcony_stash', itemId: 'boat_noodles', bahtAmount: 160, x: 1660, y: 156, hiddenArea: true }
@@ -578,7 +578,7 @@ export const STAGE_5_SILOM: StageDef = {
     x: 3020,
     y: 358,
     patrolMinX: 2800,
-    patrolMaxX: 3240
+    patrolMaxX: 3390
   },
   pickups: [
     { id: 'p_s5_skyline_stash', itemId: 'boat_noodles', bahtAmount: 210, x: 1680, y: 156, hiddenArea: true }
@@ -634,15 +634,14 @@ export const STAGE_6_KHLONG_TOEI: StageDef = {
     { x: 2000, y: 300, tiles: 9, tileFrame: 16, thin: true },
     { x: 2176, y: 344, tiles: 8, tileFrame: 15, thin: true },
     { x: 2336, y: 288, tiles: 9, tileFrame: 16, thin: true },
-    { x: 2512, y: 344, tiles: 10, tileFrame: 15, thin: true },
-    { x: 2880, y: 322, tiles: 10, tileFrame: 16, thin: true }
+    { x: 2512, y: 344, tiles: 10, tileFrame: 15, thin: true }
   ],
   climbs: [
     { x: 688, yTop: 268, yBottom: 352, kind: 'cable' },
+    { x: 1024, yTop: 280, yBottom: 352, kind: 'cable' },
     { x: 1664, yTop: 322, yBottom: 392, kind: 'ladder' },
     { x: 1760, yTop: 248, yBottom: 322, kind: 'ladder' },
-    { x: 1872, yTop: 172, yBottom: 248, kind: 'cable' },
-    { x: 2912, yTop: 322, yBottom: 392, kind: 'ladder' }
+    { x: 1872, yTop: 172, yBottom: 248, kind: 'cable' }
   ],
   npcs: [
     {
@@ -689,7 +688,7 @@ export const STAGE_6_KHLONG_TOEI: StageDef = {
     x: 3160,
     y: 356,
     patrolMinX: 2840,
-    patrolMaxX: 3380
+    patrolMaxX: 3510
   },
   pickups: [
     { id: 'p_s6_audit_ledger', itemId: 'audit_ledger', x: 1960, y: 152, hiddenArea: true },
@@ -735,10 +734,10 @@ export const STAGE_7_SUKHUMVIT_TOWER: StageDef = {
     { x: 1600, y: 324, tiles: 10, tileFrame: 18, thin: true },
     { x: 1728, y: 250, tiles: 13, tileFrame: 7, thin: true },
     { x: 1744, y: 174, tiles: 18, tileFrame: 18, thin: true },
-    // Executive Escalator & Boardroom Approach
+    // Executive Escalator & Boardroom Approach (keeping Boss Arena x=2800..3560 unobstructed!)
     { x: 2144, y: 324, tiles: 10, tileFrame: 18, thin: true },
     { x: 2352, y: 252, tiles: 11, tileFrame: 7, thin: true },
-    { x: 2816, y: 324, tiles: 9, tileFrame: 18, thin: true }
+    { x: 2560, y: 324, tiles: 8, tileFrame: 18, thin: true }
   ],
   climbs: [
     { x: 368, yTop: 324, yBottom: 392, kind: 'ladder' },
@@ -748,7 +747,7 @@ export const STAGE_7_SUKHUMVIT_TOWER: StageDef = {
     { x: 1760, yTop: 250, yBottom: 324, kind: 'ladder' },
     { x: 1872, yTop: 174, yBottom: 250, kind: 'cable' },
     { x: 2176, yTop: 324, yBottom: 392, kind: 'ladder' },
-    { x: 2848, yTop: 324, yBottom: 392, kind: 'ladder' }
+    { x: 2592, yTop: 324, yBottom: 392, kind: 'ladder' }
   ],
   npcs: [
     {
@@ -797,7 +796,7 @@ export const STAGE_7_SUKHUMVIT_TOWER: StageDef = {
     x: 3200,
     y: 356,
     patrolMinX: 2820,
-    patrolMaxX: 3440
+    patrolMaxX: 3550
   },
   pickups: [
     { id: 'p_s7_vip_keycard', itemId: 'vip_office_keycard', x: 1960, y: 154, hiddenArea: true },

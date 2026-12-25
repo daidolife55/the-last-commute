@@ -32,6 +32,7 @@ interface LiveEnemy {
   attackCooldownMs: number;
   actionFlashMs: number;
   stolenBahtHeld: number;
+  snatcherFleeMs: number;
   bossPhase: number;
   shieldedMs: number;
   defeated: boolean;
@@ -142,12 +143,16 @@ export class GameScene extends Phaser.Scene {
     this.inputMgr = new InputManager();
     this.inputMgr.attachScene(this);
 
-    // Expose store/hooks on window solely for automated Playwright QA assertions if needed
-    (window as unknown as { __TLC_DEBUG__?: unknown }).__TLC_DEBUG__ = {
-      getState: () => this.store.getState(),
-      warpStage: (s: number) => this.loadStage(s, true),
-      triggerEvent: () => this.triggerSafeEvent(true)
-    };
+    const isDebugUrl =
+      typeof window !== 'undefined' &&
+      new URLSearchParams(window.location.search).get('debug') === '1';
+    if (isDebugUrl) {
+      (window as unknown as { __TLC_DEBUG__?: unknown }).__TLC_DEBUG__ = {
+        getState: () => this.store.getState(),
+        warpStage: (s: number) => this.loadStage(s, true),
+        triggerEvent: () => this.triggerSafeEvent(true)
+      };
+    }
 
     this.ui = new OverlayUI(this.store, this.inputMgr, {
       onStartNewGame: (name) => {
@@ -510,6 +515,7 @@ export class GameScene extends Phaser.Scene {
       attackCooldownMs: 900,
       actionFlashMs: 0,
       stolenBahtHeld: 0,
+      snatcherFleeMs: 0,
       bossPhase: 1,
       shieldedMs: 0,
       defeated: false
@@ -979,7 +985,8 @@ export class GameScene extends Phaser.Scene {
         );
       } else if (ratio <= 0.33 && enemy.bossPhase === 2) {
         enemy.bossPhase = 3;
-        enemy.sprite.setScale(1.32);
+        enemy.sprite.y -= 8;
+        enemy.sprite.setScale(1.22);
         enemy.sprite.setTint(0xff52a2);
         this.ui.showToast(t('bosses.director_boss.phase3'), 4200);
       }
@@ -1066,7 +1073,7 @@ export class GameScene extends Phaser.Scene {
 
       // Stage 7 Final Boss triggers the Ending Decision!
       if (enemy.def.id === 'director_boss') {
-        this.time.delayedCall(1200, () => {
+        this.time.delayedCall(500, () => {
           this.ui.openFinalChoiceModal();
         });
       }
@@ -1143,8 +1150,8 @@ export class GameScene extends Phaser.Scene {
       } else if (bh === 'thrower' || bh === 'charmer' || bh === 'miniboss_madam') {
         if (sp.x <= enemy.patrolMinX) enemy.dir = 1;
         if (sp.x >= enemy.patrolMaxX) enemy.dir = -1;
-        if (absX < 180) enemy.dir = distX >= 0 ? 1 : -1;
-        body.setVelocityX(absX < 80 ? 0 : enemy.dir * enemy.def.speed * 0.65);
+        if (absX < (enemy.def.isBoss ? 520 : 180)) enemy.dir = distX >= 0 ? 1 : -1;
+        body.setVelocityX(absX < 54 ? 0 : enemy.dir * enemy.def.speed * (enemy.def.isBoss ? 0.9 : 0.65));
 
         if (absX < 220 && absY < 70 && enemy.attackCooldownMs <= 0) {
           const isCharm = bh === 'charmer' || bh === 'miniboss_madam';
@@ -1163,22 +1170,22 @@ export class GameScene extends Phaser.Scene {
           );
         }
       } else if (bh === 'miniboss_snatcher') {
-        // If holding stolen Baht, tries to speed away along patrol band so Somchai chases them!
-        if (enemy.stolenBahtHeld > 0) {
-          if (sp.x <= enemy.patrolMinX + 12) enemy.dir = 1;
-          else if (sp.x >= enemy.patrolMaxX - 12) enemy.dir = -1;
+        if (enemy.snatcherFleeMs > 0) {
+          enemy.snatcherFleeMs = Math.max(0, enemy.snatcherFleeMs - delta);
+          if (sp.x <= enemy.patrolMinX + 16) enemy.dir = 1;
+          else if (sp.x >= enemy.patrolMaxX - 16) enemy.dir = -1;
           else enemy.dir = distX > 0 ? -1 : 1;
-          body.setVelocityX(enemy.dir * enemy.def.speed * 1.05);
+          body.setVelocityX(enemy.dir * enemy.def.speed * 1.1);
         } else {
           enemy.dir = distX >= 0 ? 1 : -1;
           body.setVelocityX(enemy.dir * enemy.def.speed);
         }
       } else if (bh === 'boss_governor' || bh === 'boss_director' || bh === 'miniboss_turbo') {
-        if (absX < 280) {
+        if (absX < 440) {
           enemy.dir = distX >= 0 ? 1 : -1;
           body.setVelocityX(enemy.dir * enemy.def.speed * (enemy.bossPhase >= 2 ? 1.15 : 0.85));
           if (enemy.attackCooldownMs <= 0) {
-            enemy.attackCooldownMs = bh === 'boss_director' ? 1250 - enemy.bossPhase * 180 : 1550;
+            enemy.attackCooldownMs = bh === 'boss_director' ? 1480 - enemy.bossPhase * 150 : 1600;
             enemy.actionFlashMs = 360;
             // Spread of bribe envelopes / KPI paperwork!
             const count = enemy.bossPhase >= 3 ? 3 : enemy.bossPhase === 2 ? 2 : 1;
@@ -1233,6 +1240,7 @@ export class GameScene extends Phaser.Scene {
           if (stolen > 0) {
             this.store.addBaht(-stolen);
             enemy.stolenBahtHeld += stolen;
+            enemy.snatcherFleeMs = 1500;
             this.ui.showToast(t('hud.stolenBaht', { baht: stolen }), 3000);
           }
         }
@@ -1472,7 +1480,7 @@ export class GameScene extends Phaser.Scene {
       if (bossBlocking) {
         hint = t('hud.bossIncoming');
       } else {
-        hint = t('hud.interactHint');
+        hint = t('hud.exitHint');
         if (interactJustPressed && !this.isClimbing) {
           this.advanceToNextStage();
           return;
@@ -1490,10 +1498,9 @@ export class GameScene extends Phaser.Scene {
       this.ui.showToast(t('hud.stageClear'), 2400);
       this.loadStage(nextId, true);
     } else {
-      // If on the latest available stage (or Stage 7 after boss), save progress cleanly
+      // Stage 7 Penthouse Exit triggers the Final Ending Decision!
       this.store.saveToStorage();
-      soundEngine.playSfx('save');
-      this.ui.showToast(t('hud.checkpointSaved'), 2600);
+      this.ui.openFinalChoiceModal();
     }
   }
 
@@ -1550,10 +1557,10 @@ export class GameScene extends Phaser.Scene {
       this.ui.showToast(t('hud.hiddenFound', { name: t(hz.labelKey) }), 3400);
     }
 
-    // Stage 6 Khlong Toei deep floodwater hazard
+    // Stage 6 Khlong Toei deep floodwater hazard: non-punishing upward splash rescue onto rafts!
     if (this.stage.floodWaterY !== undefined && this.hero.y > this.stage.floodWaterY + 6) {
-      this.hurtHero(14, -this.facing);
-      (this.hero.body as Phaser.Physics.Arcade.Body).setVelocityY(-295);
+      this.hurtHero(8, 0, 0);
+      (this.hero.body as Phaser.Physics.Arcade.Body).setVelocityY(-360);
     }
   }
 

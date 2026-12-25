@@ -312,6 +312,7 @@ export class OverlayUI {
   }
 
   openRandomEvent(ev: RandomEventDef): void {
+    if (this.modal.kind === 'finalChoice' || this.modal.kind === 'ending') return;
     soundEngine.playSfx('talk');
     this.modal = { kind: 'event', event: ev };
     this.callbacks.onModalStateChange(true);
@@ -319,6 +320,7 @@ export class OverlayUI {
   }
 
   openFinalChoiceModal(): void {
+    if (this.modal.kind === 'ending') return;
     this.modal = { kind: 'finalChoice' };
     this.callbacks.onModalStateChange(true);
     this.render();

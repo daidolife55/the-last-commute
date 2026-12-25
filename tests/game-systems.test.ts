@@ -152,4 +152,30 @@ describe('RPG Systems, Quests, Save/Load, Events & Localization', () => {
     }
     expect(evaluateEnding(store.getState(), 'resign').id).toBe('secret_dog_union');
   });
+
+  it('completes every single one of the 11 side quests cleanly through its real objective', () => {
+    const store = new GameStore();
+    const sideQuests = QUEST_LIST.filter((q) => q.type !== 'main');
+    expect(sideQuests.length).toBe(11);
+
+    for (const q of sideQuests) {
+      expect(store.acceptQuest(q.id)).toBe(true);
+      if (q.requiredItemId && store.getItemCount(q.requiredItemId) === 0) {
+        store.giveItem(q.requiredItemId, 1);
+      }
+      if (q.requiredEnemyId && q.requiredEnemyCount) {
+        for (let i = 0; i < q.requiredEnemyCount; i++) {
+          store.recordEnemyDefeat(q.requiredEnemyId);
+        }
+      }
+      if (q.requiredFlag) {
+        store.setFlag(q.requiredFlag, true);
+      }
+      expect(store.getQuestStatus(q.id)).toBe('ready');
+      const done = store.completeQuest(q.id);
+      expect(done.ok).toBe(true);
+      expect(store.getQuestStatus(q.id)).toBe('completed');
+    }
+    expect(store.getCompletedSideQuestCount()).toBe(11);
+  });
 });
