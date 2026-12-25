@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import './style.css';
-import { M1TestScene } from './scenes/M1TestScene';
+import { BootScene } from './scenes/BootScene';
+import { GameScene } from './scenes/GameScene';
 
 const config: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,
@@ -27,7 +28,7 @@ const config: Phaser.Types.Core.GameConfig = {
       debug: false
     }
   },
-  scene: [M1TestScene]
+  scene: [BootScene, GameScene]
 };
 
 window.addEventListener('DOMContentLoaded', () => {

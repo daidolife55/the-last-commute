@@ -2,9 +2,597 @@
   "game": {
     "title": "The Last Commute",
     "subtitle": "ลาออก (Resignation Day)",
-    "langToggle": "ไทย / EN",
-    "m1Banner": "M1 Live Test Level: Bang Khae Morning Soi",
-    "m1Hint": "Left/Right Move | X Jump | Down+X Drop Through Awning | Toggle Language Top-Right",
+    "tagline": "One white envelope against an entire city determined to make you late.",
+    "langToggle": "ไทย",
+    "newGame": "New Game (Resign Today)",
+    "continueGame": "Continue (Stage {stage})",
+    "renameTitle": "Name Your Exhausted Salaryman",
+    "renamePrompt": "Sign the name on your resignation letter:",
+    "startCommute": "Grab Briefcase & Head Out!",
+    "cancel": "Cancel",
     "heroDefaultName": "Somchai"
+  },
+  "hud": {
+    "lv": "LV",
+    "hp": "HP",
+    "patience": "Patience",
+    "exp": "EXP",
+    "baht": "Baht",
+    "bahtUnit": "฿",
+    "goal": "Next Goal",
+    "inventoryBtn": "Bag (I)",
+    "questBtn": "Quests (Q)",
+    "pauseBtn": "Pause (Esc)",
+    "statPointsBadge": "+{pts} Stat Pts!",
+    "checkpointSaved": "Spirit House Wai complete! Checkpoint saved.",
+    "hiddenFound": "Secret Area Found! {name}",
+    "respawnNotice": "Burned out! Respawned at last checkpoint (dropped {baht}฿, quest progress safe).",
+    "questAccepted": "New Quest: {title}",
+    "questCompleted": "Quest Complete: {title} (+{baht}฿, +{exp} EXP)",
+    "questExpired": "The noodles went soggy! Talk to Chef Chai to try the delivery again.",
+    "levelUp": "Level Up to {lv}! Gained +2 attribute points (press I).",
+    "stageClear": "District Cleared! Commuting onward...",
+    "bossIncoming": "WARNING: District Menace Approaching!",
+    "stolenBaht": "Snatched {baht}฿! Chase and smack them to get it back!",
+    "recoveredBaht": "Recovered your stolen {baht}฿!",
+    "tuktukStart": "Uncle Turbo hijacked your route! Press X to jump roadblocks and bail out!",
+    "tuktukEscaped": "Escaped the Gem Shop Tuk-Tuk Detour!",
+    "interactHint": "Press ↑ Talk / Inspect"
+  },
+  "ui": {
+    "close": "Close",
+    "next": "Next (Z)",
+    "done": "OK",
+    "buy": "Buy ({price}฿)",
+    "owned": "Owned",
+    "equipped": "Equipped",
+    "equip": "Equip",
+    "use": "Use",
+    "notEnoughBaht": "Not enough Baht!",
+    "shopTitle": "Bangkok Street Stall",
+    "inventoryTitle": "Briefcase & Attributes",
+    "weaponsHeader": "Office Weapons",
+    "itemsHeader": "Street Food & Key Items",
+    "statsHeader": "Attributes (Unspent Points: {pts})",
+    "strName": "Strength",
+    "strDesc": "Harder melee swings and higher Max HP.",
+    "husName": "Hustle",
+    "husDesc": "Faster movement speed and higher critical hit chance.",
+    "smtName": "Street Smarts",
+    "smtDesc": "Spot Bangkok scams, unlock smart dialogue choices, and boost Patience.",
+    "questLogTitle": "Resignation Day Quest Log",
+    "mainQuestTag": "MAIN QUEST",
+    "sideQuestTag": "SIDE QUEST",
+    "statusActive": "In Progress",
+    "statusReady": "Turn In Ready!",
+    "statusCompleted": "Completed",
+    "noQuests": "No quests logged yet.",
+    "pauseTitle": "Inhaler Break (Paused)",
+    "bgmVol": "Music Volume",
+    "sfxVol": "SFX Volume",
+    "muteToggle": "Mute / Unmute All",
+    "controlsHeader": "Controls",
+    "controlsText": "Arrows: Move/Climb | X: Jump (Down+X Drop Awning) | Z: Attack | A/S/D: Skills | ↑: Talk/Enter | I: Bag | Q: Quests | Esc: Pause",
+    "backToTitle": "Return to Title",
+    "resume": "Back to Commute",
+    "smartsReq": "(Requires Street Smarts {n})",
+    "bahtReq": "(Costs {n}฿)",
+    "debugTitle": "QA Debug Panel (?debug=1)"
+  },
+  "items": {
+    "briefcase": {
+      "name": "Battered Leather Briefcase",
+      "desc": "Six years of unpaid overtime gave its corners iron-grade stopping power."
+    },
+    "umbrella": {
+      "name": "Steel-Ribbed Golf Umbrella",
+      "desc": "Longer reach for monsoon squalls, angry pigeons, and aggressive touts."
+    },
+    "chair_leg": {
+      "name": "Swivel Office Chair Leg",
+      "desc": "Snapped off in Meeting Room 9. Heavy caster wheel deals nasty crits."
+    },
+    "giant_stapler": {
+      "name": "Legendary Giant Red Stapler",
+      "desc": "Admin Department relic capable of stapling 500-page reports and executive egos."
+    },
+    "moo_ping": {
+      "name": "Moo Ping & Sticky Rice",
+      "desc": "Charcoal-grilled sweet pork skewers. Restores +35 HP."
+    },
+    "thai_tea": {
+      "name": "Bagged Iced Thai Tea (100% Sweet)",
+      "desc": "Pure orange rocket fuel. Restores +15 HP and +30 Patience."
+    },
+    "boat_noodles": {
+      "name": "Jumbo Boat Noodles Bowl",
+      "desc": "Rich spiced broth with extra meatballs. Restores +75 HP and +20 Patience."
+    },
+    "herbal_inhaler": {
+      "name": "Green Herbal Inhaler",
+      "desc": "Sacred Bangkok survival tube. One sniff restores +20 HP and +45 Patience."
+    },
+    "resignation_letter": {
+      "name": "Crisp Resignation Letter",
+      "desc": "Polite font, ruthless message: 'Effective immediately. Do not call me.'"
+    },
+    "mum_lottery_ticket": {
+      "name": "Mum's Lucky Lottery Ticket",
+      "desc": "Ends in 99 from Mum's dream. Blown onto the Bang Khae market rooftop."
+    },
+    "win_orange_vest": {
+      "name": "Win Motorbike Vest #12",
+      "desc": "Stolen badge of honour belonging to Tha Phra's top motorbike taxi uncle."
+    },
+    "hot_yaowarat_noodles": {
+      "name": "Piping-Hot Yaowarat Wonton Noodles",
+      "desc": "Deliver to the rooftop watchman before the noodles go soggy!"
+    },
+    "tourist_flag": {
+      "name": "Bright Yellow Tour Group Flag",
+      "desc": "Needed to reunite lost backpacker Kevin with his tour guide."
+    },
+    "audit_ledger": {
+      "name": "Waterproof Flood Budget Ledger",
+      "desc": "Incriminating binder hidden atop a 12-year unfinished highway pillar."
+    },
+    "golden_skewer_recipe": {
+      "name": "Auntie Noi's Secret Marinade Recipe",
+      "desc": "Coriander root, palm sugar, garlic, and freedom. Good enough to start a business!"
+    },
+    "vip_office_keycard": {
+      "name": "Gold Executive Meeting Keycard",
+      "desc": "Unlocks Endless Meeting Room B from the outside."
+    }
+  },
+  "skills": {
+    "briefcase_spin": {
+      "name": "Briefcase Spin (A)",
+      "desc": "Whirl your briefcase 360 degrees, hitting enemies on both sides (12 Patience)."
+    },
+    "overtime_rage": {
+      "name": "Overtime Rage (S)",
+      "desc": "Unleash unpaid-overtime shockwave around you and boost attack briefly (20 Patience)."
+    },
+    "passive_email": {
+      "name": "Passive-Aggressive Email (D)",
+      "desc": "Fire a ranged 'Per my last email (CC: ALL)' envelope projectile (10 Patience)."
+    }
+  },
+  "enemies": {
+    "soi_dog": "Territorial Soi Dog",
+    "angry_pigeon": "Footbridge Boss Pigeon",
+    "loose_tile": "Squirting Sidewalk Tile",
+    "footpath_rider": "Footpath Motorbike Rider",
+    "traffic_cone_bot": "Sentient Traffic Cone",
+    "bag_snatcher_boss": "Tha Phra Bag Snatcher Riders",
+    "gem_tout": "Phony Gem-Shop Tout",
+    "temple_pigeon_flock": "Dive-Bombing Pigeon",
+    "uncle_turbo_boss": "Uncle Turbo ('Closed Today!' Scammer)",
+    "runaway_wok": "Runaway Flaming Wok",
+    "gadget_seller": "Knock-Off Powerbank Hawker",
+    "hungry_ghost": "Yaowarat Hungry Ghost",
+    "monitor_lizard": "Giant Park Monitor Lizard",
+    "neon_hustler": "Neon Bar Bill Hustler",
+    "madam_neon_boss": "Madam Neon, Queen of the 48k Bill",
+    "flood_croc_toy": "Inflatable Flood Gator",
+    "red_tape_clerk": "Bureaucratic Red-Tape Clerk",
+    "governor_boss": "Governor Thick Envelope",
+    "zombie_coworker": "Sleep-Deprived Zombie Coworker",
+    "hr_trap_drone": "HR Evaluation Drone",
+    "director_boss": "The Director"
+  },
+  "stages": {
+    "s1": {
+      "name": "Stage 1: Bang Khae Home & Morning Soi",
+      "subtitle": "Step one of freedom, right past the wet market and soi dogs.",
+      "hiddenZone": "Secret Bang Khae Shophouse Rooftop"
+    },
+    "s2": {
+      "name": "Stage 2: Phetkasem Road to Tha Phra",
+      "subtitle": "Where sidewalks are extra motorbike lanes.",
+      "hiddenZone": "Skytrain Viaduct Cable Catwalk"
+    },
+    "s3": {
+      "name": "Stage 3: Old Town Tourist Avenue",
+      "subtitle": "Beware anyone smiling who says your destination is closed today.",
+      "hiddenZone": "Sino-Portuguese Upper Balcony Terrace"
+    },
+    "s4": {
+      "name": "Stage 4: Yaowarat at Night",
+      "subtitle": "Neon glow, wok smoke, midnight snacks, and high rooftops.",
+      "hiddenZone": "Old Tea Merchant Attic Over Neon Sign"
+    },
+    "s5": {
+      "name": "Stage 5: Silom Park to Neon Street",
+      "subtitle": "Giant monitor lizards by afternoon, weaponized charm bills by night.",
+      "hiddenZone": "Skyline Pavilion Above the Palms"
+    },
+    "s6": {
+      "name": "Stage 6: Khlong Toei in the Flood",
+      "subtitle": "Officials insist it is merely 'water awaiting drainage'.",
+      "hiddenZone": "Suspended Cargo Platform Behind Crane"
+    },
+    "s7": {
+      "name": "Stage 7: Sukhumvit Office Tower",
+      "subtitle": "Ascend floor by floor to slam your resignation on the top desk.",
+      "hiddenZone": "Secret IT Server Snack Stash"
+    }
+  },
+  "quests": {
+    "main_resign": {
+      "title": "Deliver the Resignation Letter",
+      "summary": "Carry your white envelope across 7 Bangkok districts to the top of Sukhumvit Tower.",
+      "goal_s1": "Cross Bang Khae soi to the east bus stop exit (chat with Mum & browse the wet market).",
+      "goal_s2": "Defeat the Bag Snatcher Riders and cross Tha Phra junction.",
+      "goal_s3": "Outsmart Uncle Turbo and escape his scam tuk-tuk detour.",
+      "goal_s4": "Traverse the neon rooftops of Yaowarat toward Silom.",
+      "goal_s5": "Cross Silom Park and defeat Madam Neon without going broke.",
+      "goal_s6": "Navigate flooded Khlong Toei and defeat Governor Thick Envelope.",
+      "goal_s7": "Climb Sukhumvit Tower and hand your resignation to The Director!",
+      "ready": "Deliver the final blow and resign!"
+    },
+    "sq01_mum_lottery": {
+      "title": "Mum's Flying Lottery Ticket",
+      "summary": "A gust of wind blew Mum's lucky 99 lottery ticket onto the rooftop above Bang Khae wet market.",
+      "activeGoal": "Climb the market ladders and power cables (mid-stage) to grab the ticket on the hidden rooftop.",
+      "readyGoal": "Bring the lucky lottery ticket back to Mum outside home!"
+    },
+    "sq02_market_pigeons": {
+      "title": "Pigeon Raid on Auntie Noi's Grill",
+      "summary": "Bold footbridge pigeons keep swooping down to steal Auntie Noi's pork skewers.",
+      "activeGoal": "Shoo away 3 Footbridge Boss Pigeons in Bang Khae.",
+      "readyGoal": "Return to Auntie Noi at the market stall for your reward!"
+    },
+    "sq03_win_vest": {
+      "title": "Reclaim Win Vest #12",
+      "summary": "Footpath hooligans swiped Uncle Sak's prized orange motorbike taxi vest onto the high viaduct beam.",
+      "activeGoal": "Climb up the Tha Phra viaduct pillars to retrieve Win Vest #12.",
+      "readyGoal": "Return the orange vest to Uncle Sak!"
+    },
+    "sq04_bus_puzzle": {
+      "title": "Riddle of the Reformed Bus Number",
+      "summary": "A baffled student cannot decode Bangkok's ultra-confusing new bus route numbering placard.",
+      "activeGoal": "Speak with Student Mint to solve the Tha Phra bus number riddle.",
+      "readyGoal": "Talk to Student Mint again to claim your reward!"
+    },
+    "sq05_lost_tourist": {
+      "title": "Reunite Lost Tourist Kevin",
+      "summary": "Kevin stopped to photograph tangled power cables for 12 seconds and lost his entire tour group.",
+      "activeGoal": "Carry the Yellow Tour Flag to Tour Guide Somsri near the east end of Old Town.",
+      "readyGoal": "Hand the Tour Flag to Guide Somsri at the end of Old Town!"
+    },
+    "sq06_gem_scam_choice": {
+      "title": "Clear Out the Phony Gem Touts",
+      "summary": "An honest Old Town tailor is tired of gem-scam touts scaring visitors away.",
+      "activeGoal": "Make 3 Phony Gem-Shop Touts give up and flee.",
+      "readyGoal": "Report back to Master Tailor Wichai!"
+    },
+    "sq07_hot_noodles": {
+      "title": "75-Second Hot Noodle Dash!",
+      "summary": "Chef Chai needs piping-hot shrimp wonton noodles delivered to the east rooftop watchman before they get cold.",
+      "activeGoal": "Race across Yaowarat's neon rooftops to Watchman Perm before the 75s timer runs out!",
+      "readyGoal": "Hand the steaming noodles to Watchman Perm!"
+    },
+    "sq08_hungry_spirit": {
+      "title": "Appease the Hungry Ghosts",
+      "summary": "Granny Hong says hungry spirits are snatching meatballs right off skewers in Soi Texas.",
+      "activeGoal": "Calm down 2 Yaowarat Hungry Ghosts.",
+      "readyGoal": "Return to Granny Hong for your lucky reward!"
+    },
+    "sq09_bar_bill_puzzle": {
+      "title": "Audit the 48,000-Baht Bar Bill",
+      "summary": "Poor Mark ordered two sodas on Neon Street and received a bill charging 47,760 Baht for 'VIP Air Conditioning'.",
+      "activeGoal": "Talk to Mark and expose the bogus math on his bar bill.",
+      "readyGoal": "Speak with Mark to collect your consultant fee!"
+    },
+    "sq10_flood_ledger": {
+      "title": "The Floating Flood-Budget Ledger",
+      "summary": "A civic reporter dropped her waterproof evidence binder onto an unfinished crane girder during the flood.",
+      "activeGoal": "Climb the Khlong Toei construction girders to recover the Audit Ledger in the secret upper zone.",
+      "readyGoal": "Deliver the Audit Ledger to Reporter Ploy!"
+    },
+    "sq11_free_intern": {
+      "title": "Rescue the Trapped Unpaid Intern",
+      "summary": "Intern Tonkla has been locked inside 'Pre-Meeting Alignment Room B' for 19 straight hours.",
+      "activeGoal": "Find the Gold Executive Keycard on the upper mezzanine to unlock Meeting Room B.",
+      "readyGoal": "Unlock Meeting Room B for Intern Tonkla!"
+    }
+  },
+  "npcs": {
+    "npc_mum": {
+      "name": "Mum",
+      "d1": "{player}! You're really resigning today? Good! Let that stingy boss hold meetings with a mirror!",
+      "d2": "Before you go: the wind blew my lucky 99 lottery ticket onto the rooftop above the wet market! Climb up and fetch it for pocket money!",
+      "after": "That's my kid! Keep some warm moo ping in your bag and don't fall for any Bangkok street scams!"
+    },
+    "npc_neighbour_uncle": {
+      "name": "Neighbour Uncle Somsak",
+      "d1": "Morning, {player}! Ironed shirt, fierce eyes: that is the face of a salaryman ready to quit!",
+      "d2": "Pro tip: press Down + X on shop awnings to drop down, and press Up on ladders or tangled power cables to climb straight up!",
+      "smarts": "[Street Smarts] Uncle whispers: climb the power cable above the middle wet market awning to reach a secret rooftop stash!"
+    },
+    "npc_auntie_noi": {
+      "name": "Auntie Noi (Moo Ping Stall)",
+      "d1": "Hot charcoal moo ping here! Stock up on snacks or grab a steel-ribbed golf umbrella before leaving Bang Khae!",
+      "after": "Those bossy pigeons flew for the hills! Take my secret pork marinade recipe, kid. If corporate life stinks, open a grill!"
+    },
+    "npc_win_daeng": {
+      "name": "Win Uncle Daeng",
+      "d1": "White envelope tucked in? Next up is Phetkasem Road toward Tha Phra junction!",
+      "d2": "Watch your wallet out there. Motorbike gangs ride right on the footpath and snatch Baht if they bump you!"
+    },
+    "npc_win_tha_phra": {
+      "name": "Win Uncle Sak",
+      "d1": "Help me out! Footpath riders stole my orange Win Vest #12 and tossed it up onto the skytrain viaduct beam!",
+      "after": "My vest! The Motorcycle Taxi Brotherhood salutes {player}!"
+    },
+    "npc_commuter_student": {
+      "name": "Student Mint",
+      "d1": "Excuse me! This reformed bus sign says 'Route 4-99K Express Orbital Feeder'. Which classic bus is this?!",
+      "puzzlePrompt": "Decode the bus sign clue: 'Classic Route = 80 minus 72, the fastest legendary bus in Bangkok!'",
+      "opt1": "Bus Route 9",
+      "opt2": "Legendary Bus Route 8!",
+      "opt3": "Bus Route 509",
+      "wrong": "Wait: 80 minus 72 is 8... could it be the legendary warp-speed Bus 8?!",
+      "correct": "Bus 8! Look, it says 'Former Route 8' in tiny 2-millimetre font at the bottom! Thank you!",
+      "after": "May every traffic light turn green on your way to quit!"
+    },
+    "npc_tha_phra_vendor": {
+      "name": "Auntie Muay (Viaduct Kiosk)",
+      "d1": "Surviving Phetkasem footpaths takes caffeine and hardware! Want iced Thai tea or a heavy office chair leg?"
+    },
+    "npc_lost_tourist": {
+      "name": "Backpacker Kevin",
+      "d1": "Sawasdee bro! I stared at Bangkok's majestic spaghetti power cables for ten seconds and my tour group vanished! Some tuk-tuk guy told me Bangkok is closed today!",
+      "after": "Legend! Five stars for Bangkok hospitality!"
+    },
+    "npc_oldtown_tailor": {
+      "name": "Master Tailor Wichai",
+      "d1": "Those fake gem-shop touts ruin our historic street! Smack three of them with your briefcase until they scram!",
+      "after": "Splendid form! Our street is peaceful again!"
+    },
+    "npc_tour_guide": {
+      "name": "Tour Guide Somsri",
+      "d1": "Has anyone seen Kevin?! If Uncle Turbo gets him into a tuk-tuk, he'll come back wearing three sequin suits!",
+      "after": "You brought Kevin's group flag! Thank heavens! Please take this finder's reward!"
+    },
+    "npc_yaowarat_chef": {
+      "name": "Chef Chai (Flaming Wok)",
+      "d1": "My stove burned so hot the iron woks grew legs and bolted! Also, can you sprint these hot wonton noodles up to the east rooftop watchman in 75 seconds?",
+      "after": "Lightning footwork! Eat well before heading to Silom!"
+    },
+    "npc_incense_granny": {
+      "name": "Granny Hong",
+      "d1": "Hungry ghosts are floating out of the alley stealing fishballs! Knock some manners into two of them!",
+      "after": "Blessings upon your resignation letter, young one!"
+    },
+    "npc_rooftop_watchman": {
+      "name": "Rooftop Watchman Perm",
+      "d1": "So hungry the neon dragon sign is starting to look like roasted duck...",
+      "after": "Still piping hot and springy! Take a generous tip, hero!"
+    },
+    "npc_broke_expat": {
+      "name": "Mark (Bill Shock Survivor)",
+      "d1": "Look at this tab from Neon Bar! Two club sodas somehow totalled 48,000 Baht?!",
+      "puzzlePrompt": "Audit the bill: 2 sodas at 120฿ each + '47,760฿ Ambient Neon Oxygen Fee'. What is the real total?",
+      "opt1": "240 Baht flat (strike the oxygen fee!)",
+      "opt2": "4,800 Baht",
+      "opt3": "48,000 Baht in 10 installments",
+      "wrong": "Hold on, 120 times 2 is way less than a thousand!",
+      "correct": "240 Baht! As soon as you quoted consumer law, the bouncer refunded me! Take this!",
+      "after": "Watch out for Madam Neon's flying pink hearts: they yank you straight toward her cash register!"
+    },
+    "npc_park_auntie": {
+      "name": "Tai Chi Auntie Jaew",
+      "d1": "The monitor lizards in this park eat briefcases for breakfast! Grab boat noodles here before dusk hits Neon Street."
+    },
+    "npc_silom_sax": {
+      "name": "Saxophone Joe",
+      "d1": "Madam Neon waits under the magenta marquee ahead. Dodge her charm hearts so she cannot slap you with a bar tab!"
+    },
+    "npc_civic_reporter": {
+      "name": "Reporter Ploy",
+      "d1": "Governor Thick Envelope claims Khlong Toei isn't flooded, just 'experiencing horizontal rain storage'! My waterproof budget ledger is stuck high on the crane girders. Fetch it so we can expose him!",
+      "after": "Got the ledger! Tonight's headline is going to rattle City Hall!"
+    },
+    "npc_flood_boatman": {
+      "name": "Boatman Uncle Chu",
+      "d1": "Stay out of the deep floodwater! Hop across floating pallets and steel beams. Need a Giant Red Stapler? Fished one right out of an executive van!"
+    },
+    "npc_crane_worker": {
+      "name": "Foreman Boy",
+      "d1": "We've been building this overpass since I was an apprentice! The Governor hides behind unfinished pillars and hurls bribe envelopes."
+    },
+    "npc_trapped_intern": {
+      "name": "Intern Tonkla",
+      "d1": "{player}!! Save me! The meeting room door stays locked until we align on Q5 synergy! The Gold Keycard is up on the executive mezzanine!",
+      "after": "FREEDOM!! I'm going home to sleep for 72 hours straight! Thank you!!"
+    },
+    "npc_pantry_barista": {
+      "name": "Pantry Auntie Maem",
+      "d1": "Heading up to The Director's penthouse? Fill your pockets with boat noodles and inhalers. That boss has three terrifying forms!"
+    },
+    "npc_senior_dev": {
+      "name": "Senior Dev Kong",
+      "d1": "Phase 1 is fake 'we're a family' smiles. Phase 2 is pure guilt-tripping. Phase 3? Full paperwork kaiju. Do it for all of us!"
+    }
+  },
+  "events": {
+    "titleBadge": "BANGKOK RANDOM ENCOUNTER!",
+    "ev01_sudden_flood": {
+      "title": "Mystery Drain Geyser!",
+      "body": "Not a cloud in the sky, yet ankle-deep canal water suddenly bubbles over the entire footpath!",
+      "c1": "Roll up your trousers and wade through.",
+      "c2": "Buy rubber flip-flops from a stall (20฿).",
+      "c3": "Parkour across fruit crates and spot lost coins! [Street Smarts]",
+      "r1": "Soggy dress shoes chafe your heels (-10 HP, +20 EXP).",
+      "r2": "Dry socks, serene soul (-20฿, +15 Patience).",
+      "r3": "Graceful hop, plus a folded banknote on a crate! (+35฿, +25 EXP)."
+    },
+    "ev02_songkran_ambush": {
+      "title": "Off-Season Water Gun Ambush!",
+      "body": "Neighbourhood kids with super-soakers ambush commuters from behind a wheelie bin despite it not even being April!",
+      "c1": "Body-block the spray to keep your resignation letter dry!",
+      "c2": "Bust out a festive dance and charm the aunties!",
+      "r1": "Drenched shirt, bone-dry envelope (-8 HP, +20 Patience).",
+      "r2": "The parents cheer and hand you a free iced Thai tea! (+35 Patience, +Iced Thai Tea)."
+    },
+    "ev03_fake_collector": {
+      "title": "Dubious Charity Envelope Collector",
+      "body": "A slick man waves a donation clipboard for the 'Saen Saep Canal Polar Bear Foundation'.",
+      "c1": "Pay 30฿ just to move past.",
+      "c2": "Polite wai and sidestep left.",
+      "c3": "Point out his limited-edition designer sneakers! [Street Smarts]",
+      "r1": "Wait a minute... there are no polar bears in Saen Saep Canal (-30฿).",
+      "r2": "Smooth, polite evasion (+15 EXP).",
+      "r3": "He panics, drops loose change, and sprints away! (+50฿, +35 EXP)."
+    },
+    "ev04_call_centre_scam": {
+      "title": "Incoming Call: Call-Centre Scammer!",
+      "body": "'Urgent notice from Pluto Customs! Press 9 and wire 40 Baht immediately or your identity will be impounded!'",
+      "c1": "Panic-tap transfer before thinking (40฿).",
+      "c2": "Hang up and block the number.",
+      "c3": "Impersonate The Director and assign them weekend KPIs! [Street Smarts]",
+      "r1": "You don't even order packages from Pluto (-40฿).",
+      "r2": "Instant peace and quiet (+10 Patience, +18 EXP).",
+      "r3": "The scammer bursts into tears and quits his scam ring on the spot! (+35 Patience, +40 EXP)."
+    },
+    "ev05_checkpoint_fee": {
+      "title": "Bogus 'Speed-Walking Permit' Desk?!",
+      "body": "A sketchy guy at a folding table claims you exceeded the 2 km/h footpath walking limit.",
+      "c1": "Pay the 35฿ 'tea fee' to hurry on.",
+      "c2": "Demand an official stamped receipt and statute number! [Street Smarts]",
+      "c3": "Squeeze through a narrow back alley.",
+      "r1": "Your wallet feels lighter and slightly insulted (-35฿).",
+      "r2": "He folds his table in two seconds flat and bolts! (+45 EXP, +20 Patience).",
+      "r3": "Scraped your elbow on brick, kept every Baht (-6 HP, +20 EXP)."
+    },
+    "ev06_queue_fight": {
+      "title": "Street-Food Queue Showdown!",
+      "body": "Two hungry commuters are arguing passionately over the last skewer batch.",
+      "c1": "Organize a fair queue like a calm pro.",
+      "c2": "Slip next door for boat noodles during the commotion.",
+      "r1": "The vendor rewards your diplomacy with free moo ping! (+Moo Ping, +25 EXP).",
+      "r2": "Caught a stray elbow, scored a hot noodle bowl! (-12 HP, +Boat Noodles)."
+    },
+    "ev07_mystery_lottery": {
+      "title": "Mysterious Lottery Seller",
+      "body": "An uncle taps his wooden tray: 'Last ticket left! Matches the exact number of meetings you hated this year!'",
+      "c1": "Buy the ticket for 40฿.",
+      "c2": "Save your money for lunch.",
+      "r1": "Wait: he also checks an old winning stub stuck to your sleeve and cashes it out! (Net +110฿!).",
+      "r2": "Financial discipline feels surprisingly zen (+12 Patience)."
+    },
+    "ev08_train_breakdown": {
+      "title": "Announcement: Skytrain Delay!",
+      "body": "Service is paused because two pigeons are refusing to yield the tracks.",
+      "c1": "Chill in the station AC until it clears.",
+      "c2": "Take the stairs two at a time under the viaduct!",
+      "r1": "Rested legs, mildly tested patience (+15 HP, -15 Patience).",
+      "r2": "Great cardio and you found dropped coins on the steps! (-8 HP, +25฿, +35 EXP)."
+    },
+    "ev09_soi_dog_companion": {
+      "title": "A Clever Soi Dog Trots Beside You!",
+      "body": "A scruffy golden soi dog wearing a red bandana wags its tail at your resignation envelope.",
+      "c1": "Share a bite of pork and invite him along!",
+      "c2": "Scratch behind his ears and adopt him as your sidekick!",
+      "r1": "Red-Scarf Dang joins your party! He trots beside you and bites enemies in combat! (+40 EXP).",
+      "r2": "Red-Scarf Dang barks happily and pledges loyalty for the whole commute! (+15 Patience)."
+    },
+    "ev10_herbal_inhaler_auntie": {
+      "title": "Grandma With Four Heavy Pomelo Bags",
+      "body": "An elderly auntie is staring up a steep 40-step Bangkok footbridge staircase.",
+      "c1": "Carry her pomelo bags all the way across.",
+      "c2": "Offer a warm smile and jog ahead.",
+      "r1": "She blesses your career change and gifts you a fresh herbal inhaler! (+Herbal Inhaler, +25 EXP).",
+      "r2": "She waves cheeringly (+8 Patience)."
+    },
+    "ev11_mlm_classmate": {
+      "title": "High-School Acquaintance: 'Got 5 Minutes?'",
+      "body": "Someone you haven't spoken to since 2014 appears holding a laminated passive-income binder.",
+      "c1": "Drink his free iced coffee and vanish mid-slide! [Street Smarts]",
+      "c2": "Pity-buy a 50฿ 'detox tea' sample.",
+      "c3": "Fake an urgent phone call and sprint!",
+      "r1": "Free caffeine, zero downlines joined! (+20 HP, +20 Patience, +30 EXP).",
+      "r2": "It is literally ordinary iced Thai tea (-50฿, +Iced Thai Tea).",
+      "r3": "Academy-Award getaway (+20 EXP)."
+    },
+    "ev12_broken_footbridge_vendor": {
+      "title": "Runaway Basket of 200 Limes!",
+      "body": "A som-tum vendor's basket tips over, sending green limes bouncing down the overpass steps.",
+      "c1": "Dive and scoop the limes back into her basket.",
+      "c2": "Vault cleanly over the rolling citrus wave.",
+      "r1": "She presses a grateful tip into your palm! (+45฿, +25 EXP).",
+      "r2": "Clean 10/10 landing (+18 EXP)."
+    },
+    "ev13_boss_line_message": {
+      "title": "99+ Unread Office Group Chat Pings!",
+      "body": "The Director tags @all: 'Need an 80-slide deck by 10 AM! Remember, we are a family!'",
+      "c1": "Tap 'Mute Forever' with tremendous dignity.",
+      "c2": "Reply with one passive-aggressive smiling bear sticker.",
+      "r1": "Pure inner nirvana washes over you (+30 Patience).",
+      "r2": "Twelve coworkers secretly heart-react your sticker (+30 EXP, +15 Patience)."
+    },
+    "ev14_ice_cream_jingle": {
+      "title": "Coconut Ice-Cream Cart Jingle!",
+      "body": "That nostalgic chime echoes down the soi: fresh coconut ice cream served in a soft pandan bun!",
+      "c1": "Treat yourself to a coconut ice-cream bun (20฿).",
+      "c2": "Hum along to the melody and keep striding.",
+      "r1": "Sweet tropical bliss melts away all stress! (-20฿, +40 HP, +25 Patience).",
+      "r2": "Instant mood boost (+12 Patience)."
+    }
+  },
+  "bosses": {
+    "bag_snatcher_boss": {
+      "intro": "Bag Snatcher Riders: 'This footpath belongs to our wheels! Cough up your commute money!'",
+      "defeat": "Bag Snatcher Riders: 'Ow! What is in that briefcase, bricks?! Take your Baht back, we're out!'"
+    },
+    "uncle_turbo_boss": {
+      "intro": "Uncle Turbo: 'Sukhumvit Road is closed for cleaning today, my friend! Hop in my tuk-tuk for a VIP gem tour!'",
+      "defeat": "Uncle Turbo: 'Aiyoh! Nobody escapes my gem detour! Fine, fine, go hand in your resignation!'"
+    },
+    "madam_neon_boss": {
+      "intro": "Madam Neon: 'Why rush to quit, handsome? Step under the neon lights for a 48,000-Baht fruit punch!'",
+      "defeat": "Madam Neon: 'Immune to neon charm?! Pack up the menus girls, this salaryman means business!'"
+    },
+    "governor_boss": {
+      "intro": "Governor Thick Envelope: 'Flood? What flood? This is mobile aquatic infrastructure! Eat red tape and bid envelopes!'",
+      "defeat": "Governor Thick Envelope: 'My envelopes! I must form a 15-year sub-committee to investigate my retreat!'"
+    },
+    "director_boss": {
+      "intro": "The Director: 'Ah, {player}! Resigning? Nonsense! We are a FAMILY here... and nobody ever leaves family!'",
+      "phase2": "The Director (Guilt-Trip Form): 'After all the lukewarm pizza parties I approved for your team?! Think of the Q4 KPIs!'",
+      "phase3": "The Director (Paperwork Kaiju Form): 'Drown beneath 10,000 pages of FINAL_v9_REAL_FINAL_REVISED NDA contracts!!'",
+      "defeat": "The Director: 'Impossible... the white envelope is stamped and counter-signed... my unpaid-overtime power is fading...'",
+      "finalChoicePrompt": "The Director slumps over his mahogany desk, pen trembling. How do you finish your last commute, {player}?",
+      "choiceResign": "Slam the white envelope down and walk out into the Bangkok sunset!",
+      "choiceMooping": "Use your savings and secret recipe to open 'Resignation Moo Ping' right downstairs!",
+      "choiceAcceptVp": "Sign the wrong dotted line... accidentally accepting VP of Corporate Synergy?!"
+    }
+  },
+  "endings": {
+    "playAgain": "Return to Title Screen",
+    "statsSummary": "Hero: {player} | Level {lv} | Baht {baht}฿ | Side Quests {quests}/11",
+    "resign_proudly": {
+      "title": "ENDING 1: Proudly Resigned!",
+      "subtitle": "White envelope delivered. Work group chat exited forever.",
+      "body": "{player} strolls out of Sukhumvit Tower into the golden Bangkok afternoon breeze. No more Friday 5:55 PM 'quick syncs'. Tomorrow morning, the alarm clock stays off."
+    },
+    "promoted_by_mistake": {
+      "title": "ENDING 2: Promoted by Mistake?!",
+      "subtitle": "The board mistook your briefcase rampage for 'Disruptive Executive Presence'.",
+      "body": "Impressed by how decisively you flattened The Director's paperwork monster, the shareholders appointed {player} Vice President of Synergy at triple pay... with 14 back-to-back meetings starting Monday!"
+    },
+    "moo_ping_mogul": {
+      "title": "ENDING 3: The Moo Ping Mogul of Sukhumvit!",
+      "subtitle": "Charcoal smoke drifts all the way up to the 30th-floor boardroom.",
+      "body": "Armed with secret marinade wisdom and hard-earned Baht, {player} opens the 'Resignation Moo Ping' cart right outside the old office tower. Exhausted salarymen queue around the block every morning, and you earn triple your old salary by noon!"
+    },
+    "secret_dog_union": {
+      "title": "SECRET ENDING: The Rooftop Soi-Dog Co-op!",
+      "subtitle": "Corruption exposed, intern liberated, and Red-Scarf Dang elected Chairman of the Board.",
+      "body": "After Reporter Ploy's flood-budget exposé and mass staff walkouts led by Intern Tonkla, the old executives fled! {player} and loyal Red-Scarf Dang turned the Sukhumvit penthouse into Bangkok's happiest worker-owned street-food garden and stray-dog sanctuary!"
+    }
   }
 }
