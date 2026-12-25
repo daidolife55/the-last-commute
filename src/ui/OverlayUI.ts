@@ -152,7 +152,15 @@ export class OverlayUI {
   }
 
   setBossHud(boss: ActiveBossHud | null): void {
-    this.bossHud = boss;
+    const same =
+      (this.bossHud === null && boss === null) ||
+      (this.bossHud !== null &&
+        boss !== null &&
+        this.bossHud.nameKey === boss.nameKey &&
+        this.bossHud.hp === boss.hp &&
+        this.bossHud.maxHp === boss.maxHp);
+    if (same) return;
+    this.bossHud = boss ? { ...boss } : null;
     if (this.modal.kind === 'none') {
       this.render();
     }

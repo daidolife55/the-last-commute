@@ -1257,7 +1257,7 @@ function drawStageParallax(stageNum, cfg) {
     l3.setIdx(x, 97 + sag, 0);
     l3.setIdx(x, 102 + Math.round(sag * 1.25), 0);
   }
-  if (cfg.neonSigns) {
+  if (cfg.neonSigns && !cfg.srcPng) {
     const signs = [
       [24, 92, 26, 52, 56, 19],
       [186, 86, 28, 58, 36, 7],

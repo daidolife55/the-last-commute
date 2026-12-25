@@ -723,7 +723,7 @@ export class GameScene extends Phaser.Scene {
     }
 
     if (this.jumpBufferMs > 0 && this.coyoteMs > 0) {
-      body.setVelocityY(-305);
+      body.setVelocityY(-336);
       this.jumpBufferMs = 0;
       this.coyoteMs = 0;
       soundEngine.playSfx('jump');
